@@ -1,1 +1,1 @@
-Welcome to the fink wiki!
+Welcome to the wiki for the `fink` package!
