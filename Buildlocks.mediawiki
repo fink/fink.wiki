@@ -34,8 +34,8 @@ The significance of this is because fink can complete its part and the failure o
 
 * Installing the buildlock package when <code>dpkg</code> is confused.
 : Symptom:  An error message like the following:
-<pre>dpkg: parse error, in file `/sw/var/lib/dpkg/status' near line 537
+<pre>dpkg: parse error, in file `/opt/sw/var/lib/dpkg/status' near line 537
 package `fink-buildlock-antlr-2.7.4-2':  missing version</pre>
 :This situation is an example of [http://www.finkproject.org/faq/comp-general.php?phpLang=en#dpkg-parse-error Fink FAQ #6.13]. For buildlocks, there is a simpler solution that often works.
 : This error occurs if a build ends ungracefully, e.g. if the machine loses power in the middle of it.  In such an event the buildlock package isn't toggled to "not-installed" in <code>dpkg</code>'s status file, whereas <code>fink</code> doesn't think it exists.  <code>dpkg</code> expects that any package that shows up as "installed" needs to have a version plus other information.
-: To fix this you'll need to edit <code>/sw/var/lib/dpkg/status</code> as root, go to the line number that is complaining, and change <code>install ok installed</code> to <code>purge ok not-installed</code>.
+: To fix this you'll need to edit <code>/opt/sw/var/lib/dpkg/status</code> as root, go to the line number that is complaining, and change <code>install ok installed</code> to <code>purge ok not-installed</code>.
